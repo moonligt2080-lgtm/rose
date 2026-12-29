@@ -34,3 +34,14 @@ button.addEventListener('click', () => {
   button.textContent = on ? '♪ выключить музыку' : '♪ включить музыку';
   if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
 });
+
+// музыка включается от первого касания экрана
+let musicStarted = false;
+document.addEventListener('click', e => {
+  if (musicStarted) return;
+  musicStarted = true;
+  if (e.target !== button) {
+    e.stopPropagation();   // первое касание не перезапускает розу
+    button.click();
+  }
+}, true);
